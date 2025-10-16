@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling", "hatch-polylith-bricks"]
+build-backend = "hatchling.build"
+
+[project]
+name = "load_consumer"
+version = "0.1.0"
+
+
+
+requires-python = ">=3.13"
+
+dependencies = [
+    "aiokafka>=0.12.0",
+    "pydantic>=2.12.2",
+    "pydantic-settings>=2.11.0",
+    "python-dotenv>=1.1.1",
+]
+
+[tool.hatch.build.hooks.polylith-bricks]
+
+[tool.polylith.bricks]
+"../../bases/stock_prices/load_consumer" = "stock_prices/load_consumer"
+"../../components/stock_prices/log" = "stock_prices/log"
+"../../components/stock_prices/service" = "stock_prices/service"
+"../../components/stock_prices/broker" = "stock_prices/broker"
+"../../components/stock_prices/database" = "stock_prices/database"

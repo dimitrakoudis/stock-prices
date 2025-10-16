@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling", "hatch-polylith-bricks"]
+build-backend = "hatchling.build"
+
+[project]
+name = "api"
+version = "0.1.0"
+
+
+
+requires-python = ">=3.13"
+
+dependencies = [
+    "fastapi>=0.119.0",
+    "fastapi-pagination>=0.14.3",
+    "pydantic>=2.12.2",
+    "pydantic-settings>=2.11.0",
+    "python-dotenv>=1.1.1",
+    "uvicorn[standard]>=0.37.0",
+]
+
+[tool.hatch.build.hooks.polylith-bricks]
+
+[tool.polylith.bricks]
+"../../bases/stock_prices/api" = "stock_prices/api"
+"../../components/stock_prices/service" = "stock_prices/service"
+"../../components/stock_prices/log" = "stock_prices/log"
+"../../components/stock_prices/database" = "stock_prices/database"

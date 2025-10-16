@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling", "hatch-polylith-bricks"]
+build-backend = "hatchling.build"
+
+[project]
+name = "db_migrations"
+version = "0.1.0"
+
+
+
+requires-python = ">=3.13"
+
+dependencies = [
+    "alembic>=1.17.0",
+    "alembic-postgresql-enum>=1.8.0",
+    "asyncpg>=0.30.0",
+    "pydantic>=2.12.2",
+    "pydantic-settings>=2.11.0",
+    "python-dotenv>=1.1.1",
+    "sqlalchemy>=2.0.44",
+]
+
+[tool.hatch.build.hooks.polylith-bricks]
+
+[tool.polylith.bricks]
+"../../bases/stock_prices/db_migrations" = "stock_prices/db_migrations"
+"../../components/stock_prices/database" = "stock_prices/database"
+"../../components/stock_prices/service" = "stock_prices/service"
